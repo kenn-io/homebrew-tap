@@ -69,10 +69,35 @@ class VerifyGhosthubAppTest < Minitest::Test
   end
 
   def test_rejects_team_identifier_substring_in_another_field
+    %w[2YMZH84KR8 F5VF635APT].each do |team_id|
+      _stdout, stderr, status = run_verifier(<<~DETAILS)
+        Identifier=com.ghosthub
+        Authority=Fake TeamIdentifier=#{team_id}
+        TeamIdentifier=ATTACKER123
+      DETAILS
+
+      refute status.success?
+      assert_includes stderr, "unexpected signing Team Identifier"
+    end
+  end
+
+  def test_rejects_unknown_and_suffixed_team_identifiers
+    ["", "UNKNOWN123", "2YMZH84KR8X", "F5VF635APTX", "X2YMZH84KR8", "XF5VF635APT"].each do |team_id|
+      _stdout, stderr, status = run_verifier(<<~DETAILS)
+        Identifier=com.ghosthub
+        TeamIdentifier=#{team_id}
+      DETAILS
+
+      refute status.success?, "expected #{team_id.inspect} to be rejected"
+      assert_includes stderr, "unexpected signing Team Identifier"
+    end
+  end
+
+  def test_rejects_multiple_team_identifier_lines
     _stdout, stderr, status = run_verifier(<<~DETAILS)
       Identifier=com.ghosthub
-      Authority=Fake TeamIdentifier=2YMZH84KR8
-      TeamIdentifier=ATTACKER123
+      TeamIdentifier=2YMZH84KR8
+      TeamIdentifier=F5VF635APT
     DETAILS
 
     refute status.success?
@@ -89,7 +114,7 @@ class VerifyGhosthubAppTest < Minitest::Test
     assert_includes stderr, "unexpected signed bundle identifier"
   end
 
-  def test_accepts_exact_signing_identity_fields
+  def test_accepts_legacy_signing_team_identifier
     stdout, stderr, status = run_verifier(<<~DETAILS)
       Identifier=com.ghosthub
       TeamIdentifier=2YMZH84KR8
@@ -97,6 +122,16 @@ class VerifyGhosthubAppTest < Minitest::Test
 
     assert status.success?, stderr
     assert_includes stdout, "bundle=com.ghosthub version=0.6.0 build=62 team=2YMZH84KR8"
+  end
+
+  def test_accepts_company_signing_team_identifier
+    stdout, stderr, status = run_verifier(<<~DETAILS)
+      Identifier=com.ghosthub
+      TeamIdentifier=F5VF635APT
+    DETAILS
+
+    assert status.success?, stderr
+    assert_includes stdout, "bundle=com.ghosthub version=0.6.0 build=62 team=F5VF635APT"
   end
 
   def test_rejects_a_signed_app_from_an_older_release

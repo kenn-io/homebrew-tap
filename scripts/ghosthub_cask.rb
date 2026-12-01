@@ -11,7 +11,7 @@ module GhosthubCask
   VERSION_PATTERN = /\A(\d+)\.(\d+)\.(\d+)\z/
   SHA256_PATTERN = /\A[0-9a-f]{64}\z/
   BUNDLE_ID = "com.ghosthub"
-  TEAM_ID = "2YMZH84KR8"
+  TEAM_IDS = %w[2YMZH84KR8 F5VF635APT].freeze
 
   class ReleaseError < StandardError; end
 
