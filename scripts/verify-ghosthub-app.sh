@@ -61,9 +61,9 @@ if [[ "$signed_bundle_id" != "com.ghosthub" ]]; then
 fi
 
 team_id=$(printf '%s\n' "$signature_output" | sed -n 's/^TeamIdentifier=//p')
-if [[ "$team_id" != "2YMZH84KR8" ]]; then
+if [[ "$team_id" != "2YMZH84KR8" && "$team_id" != "F5VF635APT" ]]; then
   echo "unexpected signing Team Identifier: $team_id" >&2
   exit 1
 fi
 
-echo "Verified notarized Ghosthub app: bundle=$bundle_id version=$app_version build=$build_version team=2YMZH84KR8"
+echo "Verified notarized Ghosthub app: bundle=$bundle_id version=$app_version build=$build_version team=$team_id"

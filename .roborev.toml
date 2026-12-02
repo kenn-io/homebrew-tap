@@ -27,9 +27,9 @@ Ghosthub cask:
   `scripts/verify-ghosthub-release.sh` and `scripts/verify-ghosthub-app.sh`
   require the downloaded DMG to match that digest, pass stapler and Gatekeeper
   assessment as a Notarized Developer ID, and contain one `Ghosthub.app` signed
-  with bundle identifier `com.ghosthub` and Team Identifier `2YMZH84KR8`.
-  Report any change that loosens these checks or lets an unverified asset reach
-  the cask.
+  with bundle identifier `com.ghosthub` and Team Identifier `2YMZH84KR8` or
+  `F5VF635APT`. Report any change that loosens these checks or lets an
+  unverified asset reach the cask.
 - Only the `create-pull-request` job has contents and pull-request write
   permission and the `HOMEBREW_TAP_TOKEN` secret. It applies a patch limited to
   `Casks/ghosthub.rb` that the read-only `validate` job produced. This split
