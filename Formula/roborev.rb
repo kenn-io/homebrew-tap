@@ -1,28 +1,28 @@
 class Roborev < Formula
   desc "Automatic code review daemon for git commits using AI agents"
   homepage "https://roborev.io"
-  version "0.77.0"
+  version "0.78.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/kenn-io/roborev/releases/download/v0.77.0/roborev_0.77.0_homebrew_darwin_amd64.tar.gz"
-      sha256 "e092d0e5f93d1554d6263895b5e11bcf063e926263a79072f5e083736019c6d2"
+      url "https://github.com/kenn-io/roborev/releases/download/v0.78.0/roborev_0.78.0_homebrew_darwin_amd64.tar.gz"
+      sha256 "3060c38b107a6860ea8dccafbfcf1de0b435170667bab8d33d6434778803936b"
     end
     if Hardware::CPU.arm?
-      url "https://github.com/kenn-io/roborev/releases/download/v0.77.0/roborev_0.77.0_homebrew_darwin_arm64.tar.gz"
-      sha256 "5e4555222fe5e21ea02530b55e45fa87efa9734fd353c5d45955da11142f3fc1"
+      url "https://github.com/kenn-io/roborev/releases/download/v0.78.0/roborev_0.78.0_homebrew_darwin_arm64.tar.gz"
+      sha256 "7e8208726ef1034aaa9828652bca9f42ea7382244143ad3bfb92fdad18efc10e"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
-      url "https://github.com/kenn-io/roborev/releases/download/v0.77.0/roborev_0.77.0_homebrew_linux_amd64.tar.gz"
-      sha256 "87ebbd6d6557793c4cb2743d5db0004916b97625c191f06ff9af37a8d5d6e20e"
+      url "https://github.com/kenn-io/roborev/releases/download/v0.78.0/roborev_0.78.0_homebrew_linux_amd64.tar.gz"
+      sha256 "cc6ebfd07eee60c11f058e68ecb2a8a4e54a95020626ac73254ce25648818224"
     end
     if Hardware::CPU.arm?
-      url "https://github.com/kenn-io/roborev/releases/download/v0.77.0/roborev_0.77.0_homebrew_linux_arm64.tar.gz"
-      sha256 "e9bf0168b459cb148b5ac8954fd6db823c64d01a20a7d3486cfc6b7a5b5d21f3"
+      url "https://github.com/kenn-io/roborev/releases/download/v0.78.0/roborev_0.78.0_homebrew_linux_arm64.tar.gz"
+      sha256 "992f69c6c229e909e108c1d63dea69ae3963cb5bbea12b29839ed82fa0dfa4ea"
     end
   end
 
