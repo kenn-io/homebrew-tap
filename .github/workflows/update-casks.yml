@@ -143,6 +143,7 @@ jobs:
     name: Create Ghosthub cask update pull request
     needs: validate
     runs-on: ubuntu-latest
+    environment: cask-update
     permissions:
       contents: write
       pull-requests: write
