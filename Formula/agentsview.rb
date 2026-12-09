@@ -1,28 +1,28 @@
 class Agentsview < Formula
   desc "Local web viewer and analytics for AI coding agent sessions"
   homepage "https://agentsview.io"
-  version "0.50.0"
+  version "0.51.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/kenn-io/agentsview/releases/download/v0.50.0/agentsview_0.50.0_homebrew_darwin_amd64.tar.gz"
-      sha256 "50396ed64ee04287c29ff38bcb8d40649a8ad8525d9604cceea9cf90cf90a1c0"
+      url "https://github.com/kenn-io/agentsview/releases/download/v0.51.0/agentsview_0.51.0_homebrew_darwin_amd64.tar.gz"
+      sha256 "66b00eade841fc2383a43ef8d0e712cde57bac03da18594217e885cdd3ebd402"
     end
     if Hardware::CPU.arm?
-      url "https://github.com/kenn-io/agentsview/releases/download/v0.50.0/agentsview_0.50.0_homebrew_darwin_arm64.tar.gz"
-      sha256 "b04f95836a1f8dc1d94555c2b690c52cc9288404c6b3e669364d22b79ecf5399"
+      url "https://github.com/kenn-io/agentsview/releases/download/v0.51.0/agentsview_0.51.0_homebrew_darwin_arm64.tar.gz"
+      sha256 "bfbe4f44b8eca3a2edf7da2339480882f9b24ab9463a1913db71832f8b887622"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
-      url "https://github.com/kenn-io/agentsview/releases/download/v0.50.0/agentsview_0.50.0_homebrew_linux_amd64.tar.gz"
-      sha256 "1ba4d0a170a02d0115f145863dad564f3c3930628c832ce16ef32830b1eed9fe"
+      url "https://github.com/kenn-io/agentsview/releases/download/v0.51.0/agentsview_0.51.0_homebrew_linux_amd64.tar.gz"
+      sha256 "f9077b5a54e3352e5109de421f4afa9368845f28a6e00fdf260f10968a42b80c"
     end
     if Hardware::CPU.arm?
-      url "https://github.com/kenn-io/agentsview/releases/download/v0.50.0/agentsview_0.50.0_homebrew_linux_arm64.tar.gz"
-      sha256 "4da0d6bb067221db81fc3aedc391507f5ced7eccd15e9485b8e72eedaab5e50d"
+      url "https://github.com/kenn-io/agentsview/releases/download/v0.51.0/agentsview_0.51.0_homebrew_linux_arm64.tar.gz"
+      sha256 "8cecd947bed8568c6805d8e226c5a079a1f75d7a60c9561b7c1a879238ddaeef"
     end
   end
 
