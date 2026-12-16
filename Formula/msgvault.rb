@@ -1,28 +1,28 @@
 class Msgvault < Formula
   desc "Archive a lifetime of email and chat with offline search and analytics"
   homepage "https://github.com/kenn-io/msgvault"
-  version "0.27.0"
+  version "0.28.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/kenn-io/msgvault/releases/download/v0.27.0/msgvault_0.27.0_homebrew_darwin_amd64.tar.gz"
-      sha256 "087981b51a9dd41847bfaaac572c5e398df95e3b5ad8f5706798e5e9ccb569bc"
+      url "https://github.com/kenn-io/msgvault/releases/download/v0.28.0/msgvault_0.28.0_homebrew_darwin_amd64.tar.gz"
+      sha256 "a9d7733acc3a11018607923fdc2f3b54ae0545bb32a9ba9843f95f2a17bac717"
     end
     if Hardware::CPU.arm?
-      url "https://github.com/kenn-io/msgvault/releases/download/v0.27.0/msgvault_0.27.0_homebrew_darwin_arm64.tar.gz"
-      sha256 "319535efa89220ad3c66665876c01ef0d5299c03e046f06dc3412fdbf5daa711"
+      url "https://github.com/kenn-io/msgvault/releases/download/v0.28.0/msgvault_0.28.0_homebrew_darwin_arm64.tar.gz"
+      sha256 "4f2b35910738d23a1f68368e953d91ba411437171bb584f63cfe3745a6f74a88"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
-      url "https://github.com/kenn-io/msgvault/releases/download/v0.27.0/msgvault_0.27.0_homebrew_linux_amd64.tar.gz"
-      sha256 "3e766afc84b4327bbd1606a3d6ca39028ebea3137fae9f1debe0776e14501fc7"
+      url "https://github.com/kenn-io/msgvault/releases/download/v0.28.0/msgvault_0.28.0_homebrew_linux_amd64.tar.gz"
+      sha256 "bb023a34b798cd3c787e263eaa476c299131c37b32c477d05db816b01833699b"
     end
     if Hardware::CPU.arm?
-      url "https://github.com/kenn-io/msgvault/releases/download/v0.27.0/msgvault_0.27.0_homebrew_linux_arm64.tar.gz"
-      sha256 "7cde34d694989a264951b5027b30327db55f426128a5aa68b75e5a06957159b4"
+      url "https://github.com/kenn-io/msgvault/releases/download/v0.28.0/msgvault_0.28.0_homebrew_linux_arm64.tar.gz"
+      sha256 "bee869656d40c8e282e708a94fda919f8085a4fb021cfac671b50bfb216c478c"
     end
   end
 
