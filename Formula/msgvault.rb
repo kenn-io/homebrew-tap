@@ -6,8 +6,8 @@ class Msgvault < Formula
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/kenn-io/msgvault/releases/download/v0.27.0/msgvault_0.27.0_homebrew_darwin_amd64.tar.gz"
-      sha256 "087981b51a9dd41847bfaaac572c5e398df95e3b5ad8f5706798e5e9ccb569bc"
+      url "https://github.com/kenn-io/msgvault/archive/refs/tags/v0.28.0.tar.gz"
+      sha256 "b23779a4df0f56fd1a311a84280649618dcfb0e81037ddf4920985d362b3f7b7"
     end
     if Hardware::CPU.arm?
       url "https://github.com/kenn-io/msgvault/releases/download/v0.27.0/msgvault_0.27.0_homebrew_darwin_arm64.tar.gz"
