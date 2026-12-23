@@ -1,6 +1,6 @@
 cask "ghosthub" do
-  version "0.15.0"
-  sha256 "9a28e6bd8baddb17152f2ae150b704a7f23fbb0b031fb9185790c06082c054b4"
+  version "0.16.0"
+  sha256 "afad6d74e7b0094de8241d20019aa8b852727fd44ae517f370a8905ee81af8c0"
 
   url "https://github.com/kenn-io/ghosthub/releases/download/v#{version}/Ghosthub_#{version}_macos_arm64.dmg"
   name "Ghosthub"
