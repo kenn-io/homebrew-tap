@@ -6,8 +6,8 @@ class Roborev < Formula
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/kenn-io/roborev/releases/download/v0.79.0/roborev_0.79.0_homebrew_darwin_amd64.tar.gz"
-      sha256 "d22e45a9d43edd636c87b4ef0e49f1e32f17db911b941c91a097fa0bbab910aa"
+      url "https://github.com/kenn-io/roborev/archive/refs/tags/v0.80.0.tar.gz"
+      sha256 "93ffe8fe36d61fc2917f9e3cf3b068d830eb74df931f6973b6c5a98d9a4e349e"
     end
     if Hardware::CPU.arm?
       url "https://github.com/kenn-io/roborev/releases/download/v0.79.0/roborev_0.79.0_homebrew_darwin_arm64.tar.gz"
