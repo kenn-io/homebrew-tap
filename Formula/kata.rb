@@ -1,28 +1,28 @@
 class Kata < Formula
   desc "Git-native issue tracking for agentic development"
   homepage "https://katatracker.com"
-  version "0.27.0"
+  version "0.28.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/kenn-io/kata/releases/download/v0.27.0/kata_0.27.0_homebrew_darwin_amd64.tar.gz"
-      sha256 "739006a0553b4dfc9bb576d5742eb236f1f65f4971dadb1af4b6afba8670017a"
+      url "https://github.com/kenn-io/kata/releases/download/v0.28.0/kata_0.28.0_homebrew_darwin_amd64.tar.gz"
+      sha256 "141e47eacc21c8a402241b2a771e001dc66d97907a27dbc776aab88131b5fb05"
     end
     if Hardware::CPU.arm?
-      url "https://github.com/kenn-io/kata/releases/download/v0.27.0/kata_0.27.0_homebrew_darwin_arm64.tar.gz"
-      sha256 "c95ca482c263a69b38c7ef4b8805052a25d7e2d019f1340315a17382a2fc54fc"
+      url "https://github.com/kenn-io/kata/releases/download/v0.28.0/kata_0.28.0_homebrew_darwin_arm64.tar.gz"
+      sha256 "089fc1d928bfd55c035b111f92dce50440de0f0a61e5852bf79738c8d6ba5713"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
-      url "https://github.com/kenn-io/kata/releases/download/v0.27.0/kata_0.27.0_homebrew_linux_amd64.tar.gz"
-      sha256 "6c99304eebdf135beb9f7937fd7ade27e863b245bd6eb7bd0f1b6228accb8ac5"
+      url "https://github.com/kenn-io/kata/releases/download/v0.28.0/kata_0.28.0_homebrew_linux_amd64.tar.gz"
+      sha256 "46f6158fc299ccc5e01427485de44788e971d1b01f3f48682f36bedd797fd0d9"
     end
     if Hardware::CPU.arm?
-      url "https://github.com/kenn-io/kata/releases/download/v0.27.0/kata_0.27.0_homebrew_linux_arm64.tar.gz"
-      sha256 "58b4110b8ca5badc7c33a01b918673f2dbc59bc15939e9a3a8ab90a919a0a971"
+      url "https://github.com/kenn-io/kata/releases/download/v0.28.0/kata_0.28.0_homebrew_linux_arm64.tar.gz"
+      sha256 "89769b5c7f3b40ba368a2dd4d38fb7c1831f3c3674b7567f81c34a7a28dcfd53"
     end
   end
 
