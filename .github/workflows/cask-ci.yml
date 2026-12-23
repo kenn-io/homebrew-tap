@@ -2,16 +2,6 @@ name: Ghosthub Cask CI
 
 on:
   pull_request:
-    paths:
-      - "Casks/ghosthub.rb"
-      - "scripts/ghosthub_cask.rb"
-      - "scripts/verify-ghosthub-app.sh"
-      - "scripts/verify-ghosthub-release.sh"
-      - "test/ghosthub_cask_test.rb"
-      - "test/verify_ghosthub_app_test.rb"
-      - ".mise.toml"
-      - "mise.lock"
-      - ".github/workflows/cask-ci.yml"
   push:
     branches:
       - main
@@ -31,8 +21,38 @@ permissions:
   contents: read
 
 jobs:
+  # The branch rules require the cask check, so it must report on every pull request.
+  # GitHub counts a skipped job as passed.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    outputs:
+      cask: ${{ steps.changes.outputs.cask }}
+    steps:
+      - name: Detect cask changes
+        id: changes
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          files="$(gh api --paginate "repos/$GH_REPO/pulls/$PR_NUMBER/files" --jq '.[] | .filename, (.previous_filename // empty)')"
+          cask=false
+          while IFS= read -r path; do
+            case "$path" in
+              Casks/*|scripts/*|test/*|.mise.toml|mise.lock|.github/workflows/cask-ci.yml) cask=true ;;
+            esac
+          done <<< "$files"
+          echo "cask=$cask" >> "$GITHUB_OUTPUT"
+
   cask:
     name: Verify notarized Ghosthub cask
+    needs: changes
+    # Only an explicit "false" skips the check. If the changes job fails, the check runs.
+    if: ${{ !cancelled() && needs.changes.outputs.cask != 'false' }}
     runs-on: macos-26
     env:
       HOMEBREW_NO_ANALYTICS: "1"
