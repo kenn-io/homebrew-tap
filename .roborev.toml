@@ -15,26 +15,14 @@ Formulae:
   reason. Do not report the redundant-version advisory.
 
 Ghosthub cask:
-- `scripts/ghosthub_cask.rb` (`render`) generates `Casks/ghosthub.rb`. Change
-  the template and the cask together; `parse_current_cask` requires exactly one
-  `version` and one `sha256` stanza.
-- `.github/workflows/update-casks.yml` checks the latest Ghosthub release every
-  hour and treats the GitHub release metadata as untrusted input.
-  `parse_release` accepts only a non-draft, non-prerelease `vX.Y.Z` tag with
-  exactly one canonical DMG asset, a SHA-256 digest, and the canonical
-  `https://github.com/kenn-io/ghosthub` download URL, and `render` refuses
-  downgrades. Before a pull request is opened,
+- The release automation opens a pull request that changes the `version` and `sha256`
+  stanzas. `parse_current_cask` in `scripts/ghosthub_cask.rb` requires exactly one of each.
+- `.github/workflows/cask-ci.yml` checks every cask change.
   `scripts/verify-ghosthub-release.sh` and `scripts/verify-ghosthub-app.sh`
-  require the downloaded DMG to match that digest, pass stapler and Gatekeeper
+  require the downloaded DMG to match the cask's SHA-256, pass stapler and Gatekeeper
   assessment as a Notarized Developer ID, and contain one `Ghosthub.app` signed
   with bundle identifier `com.ghosthub` and Team Identifier `2YMZH84KR8` or
-  `F5VF635APT`. Report any change that loosens these checks or lets an
-  unverified asset reach the cask.
-- Only the `create-pull-request` job has contents and pull-request write
-  permission and the `HOMEBREW_TAP_TOKEN` secret. It applies a patch limited to
-  `Casks/ghosthub.rb` that the read-only `validate` job produced. This split
-  keeps write authority out of the jobs that download, mount, and install
-  release artifacts; report changes that undo it.
+  `F5VF635APT`. Report any change that loosens these checks.
 
 Workflows reference actions by version tag. `.github/workflows/actions.lock`
 pins each one to a commit, and `workflow-validation.yml` fails a pull request
