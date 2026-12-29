@@ -8,8 +8,8 @@ class Kwt < Formula
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/kenn-io/kwt/releases/download/v0.12.0/kwt_0.12.0_darwin_amd64.tar.gz"
-      sha256 "2feda0032ef0051473d0bd3d0bfcf4cbe174fabaf7683d7c8c790473637ec223"
+      url "https://github.com/kenn-io/kwt/archive/refs/tags/v0.13.0.tar.gz"
+      sha256 "6474e28dcf5bc0769fccbc34b918a3591b190933dc7ae275f681bd84f008d04f"
     end
     if Hardware::CPU.arm?
       url "https://github.com/kenn-io/kwt/releases/download/v0.12.0/kwt_0.12.0_darwin_arm64.tar.gz"
