@@ -108,3 +108,10 @@ Homebrew also installs tmux, which kwt uses to open workspaces. kwt needs Git
 2.20 or newer.
 
 For documentation, visit [kwt](https://github.com/kenn-io/kwt).
+
+## Contributing
+
+We welcome bug reports and feature requests from everyone. To protect our users'
+security, we accept pull requests only from trusted collaborators, so please do
+not send unsolicited ones. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to
+report a problem, request a feature, or become a collaborator.
