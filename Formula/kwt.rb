@@ -1,30 +1,30 @@
 class Kwt < Formula
   desc "Git worktree manager with a terminal dashboard and scriptable CLI"
   homepage "https://github.com/kenn-io/kwt"
-  version "0.12.0"
+  version "0.13.0"
   license "Apache-2.0"
 
   depends_on "tmux"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/kenn-io/kwt/releases/download/v0.12.0/kwt_0.12.0_darwin_amd64.tar.gz"
-      sha256 "2feda0032ef0051473d0bd3d0bfcf4cbe174fabaf7683d7c8c790473637ec223"
+      url "https://github.com/kenn-io/kwt/releases/download/v0.13.0/kwt_0.13.0_darwin_amd64.tar.gz"
+      sha256 "c4a091826881449865f54f97071b85833082c1445cefe85dfaf9804ffbe8c635"
     end
     if Hardware::CPU.arm?
-      url "https://github.com/kenn-io/kwt/releases/download/v0.12.0/kwt_0.12.0_darwin_arm64.tar.gz"
-      sha256 "c1b1ef7b4d33a547fa37859433a1480e6f5b7614781ab96c2fbf5c43f55e3b50"
+      url "https://github.com/kenn-io/kwt/releases/download/v0.13.0/kwt_0.13.0_darwin_arm64.tar.gz"
+      sha256 "8d613038c3213056ff07b051d26ce014db24f85f08a6dc225276be95704d5bba"
     end
   end
 
   on_linux do
     if Hardware::CPU.intel?
-      url "https://github.com/kenn-io/kwt/releases/download/v0.12.0/kwt_0.12.0_linux_amd64.tar.gz"
-      sha256 "8b69db642308cb76e4d1bed81eff7157a87506811b31c179d1e66d1303169721"
+      url "https://github.com/kenn-io/kwt/releases/download/v0.13.0/kwt_0.13.0_linux_amd64.tar.gz"
+      sha256 "0e61cb503603864b7aead11fbd948bb1227878d592fb97462570715e4bcd8042"
     end
     if Hardware::CPU.arm?
-      url "https://github.com/kenn-io/kwt/releases/download/v0.12.0/kwt_0.12.0_linux_arm64.tar.gz"
-      sha256 "75c7a446444b9ac65203af80035e20aa9b880a1783616893fc138f81cea47be1"
+      url "https://github.com/kenn-io/kwt/releases/download/v0.13.0/kwt_0.13.0_linux_arm64.tar.gz"
+      sha256 "c2ee6ee2877e2c58247ebf906a49788963a618c9d1276677a702215c6fb65fe0"
     end
   end
 
