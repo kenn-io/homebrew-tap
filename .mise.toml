@@ -1,2 +1,39 @@
+# The oldest release tested that reads lockfile format 5.
+min_version = "2026.11.16"
+
+# Only this repository's tools must be in mise.lock.
+[tool_config]
+locked = true
+
+[settings]
+lockfile = true
+lockfile_platforms = ["linux-x64", "macos-arm64", "macos-x64"]
+
 [tools]
 ruby = "4.0.9"
+
+[tasks.test-cask]
+description = "Check and test the script that writes the Ghosthub cask"
+run = ["ruby -c scripts/ghosthub_cask.rb", "ruby -Itest test/ghosthub_cask_test.rb"]
+
+[tasks.test-app-verifier]
+description = "Test the script that verifies the Ghosthub app; needs macOS"
+run = "ruby -Itest test/verify_ghosthub_app_test.rb"
+
+[tasks.cask-metadata]
+description = "Write the release that the Ghosthub cask names to ghosthub-release.json"
+run = '''
+ruby -I. -rscripts/ghosthub_cask -e 'File.write("ghosthub-release.json", GhosthubCask.dump_metadata(GhosthubCask.parse_current_cask(File.read(GhosthubCask::CASK_PATH))))'
+'''
+
+[tasks.cask-version]
+description = "Print the version in ghosthub-release.json"
+run = '''
+ruby -I. -rscripts/ghosthub_cask -e 'puts GhosthubCask.load_metadata(File.read("ghosthub-release.json")).version'
+'''
+
+[tasks.cask-release]
+description = "Print the URL, checksum, file name, and version in a release metadata file"
+run = '''
+ruby -I. -rscripts/ghosthub_cask -e 'release = GhosthubCask.load_metadata(File.read(ARGV.fetch(0))); puts [release.url, release.sha256, release.filename, release.version].join("\t")'
+'''

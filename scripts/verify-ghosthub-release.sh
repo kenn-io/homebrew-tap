@@ -24,10 +24,7 @@ mise_bin=${MISE_BIN:-mise}
 
 metadata=$(
   cd "$repo_root"
-  "$mise_bin" exec --locked -- ruby -I. -rscripts/ghosthub_cask -e '
-    release = GhosthubCask.load_metadata(File.read(ARGV.fetch(0)))
-    puts [release.url, release.sha256, release.filename, release.version].join("\t")
-  ' "$metadata_path"
+  "$mise_bin" run cask-release -- "$metadata_path"
 )
 IFS=$'\t' read -r download_url expected_sha filename expected_version <<< "$metadata"
 
