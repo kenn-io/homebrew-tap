@@ -24,7 +24,6 @@ jobs:
       HOMEBREW_NO_ANALYTICS: "1"
       HOMEBREW_NO_ENV_HINTS: "1"
       MISE_EXPERIMENTAL: "1"
-      MISE_LOCKED: "1"
 
     steps:
       - name: Check out repository
@@ -47,13 +46,11 @@ jobs:
           brew trust kenn-io/tap
 
       - name: Check cask scripts
-        run: |
-          mise exec --locked -- ruby -c scripts/ghosthub_cask.rb
-          mise exec --locked -- ruby -Itest test/ghosthub_cask_test.rb
+        run: mise run test-cask
 
       - name: Check app identity verifier
         if: runner.os == 'macOS'
-        run: mise exec --locked -- ruby -Itest test/verify_ghosthub_app_test.rb
+        run: mise run test-app-verifier
 
       - name: Style
         run: |
